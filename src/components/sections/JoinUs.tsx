@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Sparkles } from "lucide-react";
 
@@ -24,7 +25,7 @@ export default function JoinUs() {
           <div className="relative">
             <Sparkles className="h-10 w-10 text-accent mx-auto mb-6" />
             <h2 className="text-4xl lg:text-6xl font-bold text-primary-foreground mb-6 leading-tight">
-              يلا انضم لـ <span className="text-accent">العيلة</span> 🎉
+              يلا انضم لـ <span className="text-accent">العيلة</span>
             </h2>
             <p className="text-lg text-primary-foreground/80 max-w-xl mx-auto mb-10">
               لو بتحب التطوع، الفعاليات، والذكريات الحلوة — مكانك معانا. سجّل دلوقتي وابدأ رحلتك.
@@ -34,10 +35,10 @@ export default function JoinUs() {
               size="lg"
               className="rounded-full bg-card text-foreground hover:bg-card/90 shadow-elegant h-14 px-10 text-base font-bold"
             >
-              <a href="#" target="_blank" rel="noreferrer">
+              <Link to="/recruitment">
                 انضم إلينا الآن
                 <ArrowLeft className="h-5 w-5" />
-              </a>
+              </Link>
             </Button>
           </div>
         </motion.div>

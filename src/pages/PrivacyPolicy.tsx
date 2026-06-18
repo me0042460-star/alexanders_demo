@@ -1,28 +1,83 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const SECTIONS = [
+  {
+    title: "1. مقدمة",
+    content:
+      "مرحبًا بكم في موقع ALEXANDERS. نحن مجتمع طلابي ملتزم بحماية خصوصيتكم وأمان بياناتكم. توضّح هذه السياسة كيفية جمع المعلومات واستخدامها وحمايتها عند زيارتكم لموقعنا أو التفاعل مع خدماتنا.",
+  },
+  {
+    title: "2. المعلومات التي نجمعها",
+    content:
+      "قد نجمع معلومات تقدّمونها طواعية عند التسجيل أو التواصل معنا، مثل الاسم، البريد الإلكتروني، رقم الهاتف، الكلية، أو أي بيانات تُرسل عبر نماذج الانضمام. كما قد نجمع بيانات تقنية تلقائيًا مثل نوع المتصفح، عنوان IP، وصفحات الزيارة لتحسين تجربة المستخدم.",
+  },
+  {
+    title: "3. كيفية استخدام المعلومات",
+    content:
+      "نستخدم البيانات لإدارة عضوية المجتمع، التواصل بشأن الفعاليات والأنشطة، تحسين محتوى الموقع، وضمان سلامة المنصة. لن نبيع أو نؤجر بياناتكم الشخصية لأطراف ثالثة لأغراض تجارية.",
+  },
+  {
+    title: "4. حماية البيانات والأمان",
+    content:
+      "نطبّق إجراءات أمنية معقولة لحماية معلوماتكم من الوصول غير المصرح به أو التعديل أو الإفشاء. ومع ذلك، لا يمكن ضمان أمان كامل لأي نقل عبر الإنترنت، ونشجعكم على استخدام كلمات مرور قوية وحماية حساباتكم.",
+  },
+  {
+    title: "5. ملفات تعريف الارتباط (Cookies)",
+    content:
+      "قد يستخدم الموقع ملفات تعريف الارتباط أو تقنيات مشابهة لتحسين الأداء وتذكّر تفضيلاتكم مثل وضع العرض (الفاتح/الداكن). يمكنكم التحكم في هذه الإعدادات من خلال متصفحكم.",
+  },
+  {
+    title: "6. الملكية الفكرية",
+    content:
+      "جميع محتويات الموقع — بما في ذلك التصميم، الشعار، النصوص، الصور، الفيديوهات، والهوية البصرية — مملوكة لـ ALEXANDERS أو مرخّصة لها. يُحظر نسخ أو إعادة استخدام أو توزيع أي جزء من الموقع دون إذن كتابي مسبق.",
+  },
+  {
+    title: "7. روابط الأطراف الثالثة",
+    content:
+      "قد يحتوي الموقع على روابط لمنصات خارجية (مثل وسائل التواصل الاجتماعي). لسنا مسؤولين عن ممارسات الخصوصية أو محتوى تلك المواقع، وننصح بمراجعة سياساتها قبل مشاركة أي معلومات.",
+  },
+  {
+    title: "8. حقوقكم",
+    content:
+      "يحق لكم طلب الاطلاع على بياناتكم الشخصية أو تصحيحها أو حذفها ضمن الحدود التي يسمح بها القانون. للاستفسارات المتعلقة بالخصوصية، يرجى التواصل معنا عبر قنوات المجتمع الرسمية.",
+  },
+  {
+    title: "9. خصوصية القُصّر",
+    content:
+      "الموقع موجّه لطلاب الجامعة والشباب. لا نجمع عن قصد بيانات من قُصّر دون موافقة ولي الأمر عند الاقتضاء، ونحتفظ بالحق في حذف أي بيانات تُجمع بطريقة غير مناسبة.",
+  },
+  {
+    title: "10. تحديثات السياسة",
+    content:
+      "قد نُحدّث هذه السياسة من وقت لآخر. سيتم نشر أي تغييرات على هذه الصفحة مع تاريخ التحديث. استمراركم في استخدام الموقع بعد التعديلات يعني موافقتكم على السياسة المُحدَّثة.",
+  },
+];
+
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-32 pb-16">
         <section className="container-soft max-w-4xl">
-          <h1 className="text-4xl lg:text-5xl font-bold mb-6">
-            <span className="text-gradient">Privacy</span> Policy
+          <span className="text-xs font-bold tracking-[0.3em] text-primary uppercase">قانوني</span>
+          <h1 className="text-4xl lg:text-5xl font-bold mt-4 mb-3">
+            سياسة <span className="text-gradient">الخصوصية</span>
           </h1>
-          <div className="space-y-5 text-muted-foreground leading-loose text-lg">
-            <p>
-              This website and all of its design elements are protected. Copying or stealing any part
-              of the website design is strictly prohibited.
-            </p>
-            <p>
-              Using any content from this website, including images, text, concepts, or ideas, without
-              explicit permission is not allowed.
-            </p>
-            <p>
-              Reproducing, cloning, or imitating this website&apos;s visual identity, structure, or
-              styling is forbidden.
-            </p>
+          <p className="text-muted-foreground mb-10 leading-relaxed">
+            آخر تحديث: يونيو 2026 — ALEXANDERS Student Community
+          </p>
+
+          <div className="space-y-8">
+            {SECTIONS.map((section) => (
+              <article
+                key={section.title}
+                className="rounded-2xl border border-border bg-card/60 p-6 lg:p-8 backdrop-blur-sm"
+              >
+                <h2 className="text-xl font-bold mb-3">{section.title}</h2>
+                <p className="text-muted-foreground leading-loose">{section.content}</p>
+              </article>
+            ))}
           </div>
         </section>
       </main>

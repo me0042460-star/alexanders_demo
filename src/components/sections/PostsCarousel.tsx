@@ -1,63 +1,10 @@
-import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { POSTS } from "@/data/site";
+import { useInfiniteAutoScroll } from "@/hooks/useInfiniteAutoScroll";
 
 export default function PostsCarousel() {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const laneRef = useRef<HTMLDivElement>(null);
-  const singleWidthRef = useRef(0);
-  const pausedRef = useRef(false);
-
+  const { viewportRef, laneRef } = useInfiniteAutoScroll();
   const tickerPosts = [...POSTS, ...POSTS];
-
-  useEffect(() => {
-    const updateWidths = () => {
-      if (!laneRef.current || !viewportRef.current) return;
-      const nextWidth = laneRef.current.scrollWidth / 2;
-      singleWidthRef.current = nextWidth;
-
-      // Keep scroll position in the first half to preserve a seamless loop.
-      if (nextWidth > 0) {
-        const current = viewportRef.current.scrollLeft;
-        viewportRef.current.scrollLeft = current % nextWidth;
-      }
-    };
-
-    updateWidths();
-    window.addEventListener("resize", updateWidths);
-
-    const observer = new ResizeObserver(updateWidths);
-    if (laneRef.current) observer.observe(laneRef.current);
-
-    let rafId = 0;
-    let lastTime = performance.now();
-
-    const tick = (time: number) => {
-      const viewport = viewportRef.current;
-      const singleWidth = singleWidthRef.current;
-
-      if (viewport && singleWidth > 0 && !pausedRef.current) {
-        const delta = time - lastTime;
-        const speed = 0.06; // px per ms
-        viewport.scrollLeft += speed * delta;
-
-        if (viewport.scrollLeft >= singleWidth) {
-          viewport.scrollLeft -= singleWidth;
-        }
-      }
-
-      lastTime = time;
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", updateWidths);
-      observer.disconnect();
-    };
-  }, []);
 
   return (
     <section className="py-24 lg:py-32 bg-surface/50 relative overflow-hidden">

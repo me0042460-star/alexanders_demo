@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Github, Instagram, Linkedin, Mail, FileText, Briefcase, Youtube } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail, Youtube } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import minaImg from "@/assets/MINA.png";
@@ -15,6 +16,9 @@ const SKILLS = [
   "Data Analysis",
   "Data Processing",
 ];
+
+const EMAIL = "mina.emad.20x@gmail.com";
+const WHATSAPP = "+201277298422";
 
 export default function Portfolio() {
   return (
@@ -46,29 +50,21 @@ export default function Portfolio() {
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   {[
-                    { Icon: Mail, href: "mina.emad.20x@gmail.com", label: "Email" },
+                    { Icon: Mail, href: `mailto:${EMAIL}`, label: EMAIL },
                     { Icon: Github, href: "https://github.com/mina-ui1", label: "GitHub" },
                     { Icon: Linkedin, href: "https://www.linkedin.com/in/mina-emad-021079251", label: "LinkedIn" },
                     { Icon: Instagram, href: "https://www.instagram.com/mina._emad1/", label: "Instagram" },
-                    { Icon: Briefcase, href: "https://mina-data-engineer.my.canva.site/", label: "Portfolio" },
+,
                   ].map(({ Icon, href, label }) => (
                     <a
                       key={label}
                       href={href}
                       className="group inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-3 text-sm font-semibold hover:border-primary hover:bg-primary/5 transition-all"
                     >
-                      <Icon className="h-4 w-4 text-primary" />
+                      <Icon className="h-4 w-4 text-primary shrink-0" />
                       <span>{label}</span>
                     </a>
                   ))}
-                </div>
-                <div className="mt-5">
-                  <a
-                    href="#"
-                    className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-6 py-3 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  >
-                    <FileText className="h-4 w-4" /> تحميل السيرة الذاتية
-                  </a>
                 </div>
               </div>
 
@@ -147,12 +143,22 @@ export default function Portfolio() {
                 لديك مشروع في بالك؟
               </h2>
               <p className="text-primary-foreground/80 mb-6">دعنا نتحدث ونصنع شيئًا استثنائيًا معًا.</p>
-              <a
-                href="mailto:hello@example.com"
-                className="inline-flex items-center gap-2 rounded-full bg-card text-foreground font-bold px-8 py-4 hover:scale-105 transition-transform"
-              >
-                <Mail className="h-4 w-4" /> تواصل معي
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-card text-foreground font-bold px-8 py-4 hover:scale-105 transition-transform"
+                >
+                  <Mail className="h-4 w-4" /> Email
+                </a>
+                <a
+                  href={`https://wa.me/${WHATSAPP.replace("+", "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-card text-foreground font-bold px-8 py-4 hover:scale-105 transition-transform"
+                >
+                  <SiWhatsapp className="h-4 w-4" /> WhatsApp
+                </a>
+              </div>
             </div>
           </motion.div>
         </section>

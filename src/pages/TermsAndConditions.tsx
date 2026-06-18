@@ -1,28 +1,83 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const SECTIONS = [
+  {
+    title: "1. القبول بالشروط",
+    content:
+      "باستخدامكم موقع ALEXANDERS، فإنكم توافقون على الالتزام بهذه الشروط والأحكام. إذا لم توافقوا على أي بند، يرجى التوقف عن استخدام الموقع.",
+  },
+  {
+    title: "2. طبيعة المنصة",
+    content:
+      "ALEXANDERS مجتمع طلابي تطوعي يهدف إلى تنظيم الأنشطة، الفعاليات، والبرامج التعليمية. الموقع يُقدّم معلومات عن المجتمع ولا يُعد منصة تجارية أو مؤسسة رسمية تابعة للجامعة.",
+  },
+  {
+    title: "3. الاستخدام المسؤول",
+    content:
+      "يُتوقع من جميع الزوار والأعضاء استخدام الموقع بطريقة قانونية ومحترمة. يُحظر استخدام المنصة لنشر محتوى مسيء، مضلل، أو ينتهك حقوق الآخرين، أو لأي نشاط قد يضر بسمعة المجتمع أو أعضائه.",
+  },
+  {
+    title: "4. العضوية والمشاركة",
+    content:
+      "قد تتطلب بعض الأنشطة التسجيل أو الانضمام الرسمي للمجتمع. يحتفظ ALEXANDERS بحق قبول أو رفض أو إنهاء العضوية في حال مخالفة قواعد السلوك أو هذه الشروط، دون التزام بتقديم سبب.",
+  },
+  {
+    title: "5. الملكية الفكرية",
+    content:
+      "جميع حقوق التصميم، الهوية البصرية، الشعار، المحتوى النصي، الصور، والمواد الإبداعية المعروضة على الموقع محمية بموجب قوانين الملكية الفكرية. يُمنع نسخ أو سرقة أو إعادة إنتاج أي جزء من الموقع أو محاكاة هويته البصرية دون إذن كتابي صريح.",
+  },
+  {
+    title: "6. محتوى المستخدم",
+    content:
+      "عند مشاركة أي محتوى (صور، نصوص، تعليقات) عبر قنوات المجتمع، تمنحون ALEXANDERS ترخيصًا غير حصري لاستخدام هذا المحتوى في سياق الأنشطة والترويج للمجتمع، مع احترام خصوصيتكم وفق سياسة الخصوصية.",
+  },
+  {
+    title: "7. السلوكيات المحظورة",
+    content:
+      "يُحظر محاولة اختراق الموقع، جمع بيانات المستخدمين بطريقة غير مصرح بها، نشر برمجيات خبيثة، انتحال الهوية، أو أي استخدام يُخل بأمان المنصة أو ينتهك القوانين المعمول بها.",
+  },
+  {
+    title: "8. إخلاء المسؤولية",
+    content:
+      "يُقدَّم الموقع «كما هو» دون ضمانات صريحة أو ضمنية. لا نتحمل مسؤولية أي أضرار مباشرة أو غير مباشرة ناتجة عن استخدام الموقع، أو عن محتوى روابط خارجية، أو عن قرارات تُتخذ بناءً على المعلومات المنشورة.",
+  },
+  {
+    title: "9. التعديلات",
+    content:
+      "نحتفظ بحق تعديل هذه الشروط في أي وقت. تُعتبر التعديلات سارية من تاريخ نشرها على هذه الصفحة. مسؤوليتكم مراجعة الشروط بشكل دوري.",
+  },
+  {
+    title: "10. القانون الواجب التطبيق",
+    content:
+      "تخضع هذه الشروط للقوانين المعمول بها في جمهورية مصر العربية. أي نزاع يُحل بالتفاوض الودي أولًا، وعند تعذّر ذلك تُحال المسألة للجهات المختصة.",
+  },
+];
+
 export default function TermsAndConditions() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-32 pb-16">
         <section className="container-soft max-w-4xl">
-          <h1 className="text-4xl lg:text-5xl font-bold mb-6">
-            Terms <span className="text-gradient">&amp;</span> Conditions
+          <span className="text-xs font-bold tracking-[0.3em] text-primary uppercase">قانوني</span>
+          <h1 className="text-4xl lg:text-5xl font-bold mt-4 mb-3">
+            الشروط <span className="text-gradient">والأحكام</span>
           </h1>
-          <div className="space-y-5 text-muted-foreground leading-loose text-lg">
-            <p>
-              Copying, stealing, or reusing any part of this website&apos;s design system, layout, or
-              branding is strictly prohibited.
-            </p>
-            <p>
-              No one may use this website&apos;s content, including text, images, media, or ideas,
-              without prior written permission.
-            </p>
-            <p>
-              Reproducing or imitating this website&apos;s visual identity in full or in part is not
-              permitted under any circumstances.
-            </p>
+          <p className="text-muted-foreground mb-10 leading-relaxed">
+            آخر تحديث: يونيو 2026 — ALEXANDERS Student Community
+          </p>
+
+          <div className="space-y-8">
+            {SECTIONS.map((section) => (
+              <article
+                key={section.title}
+                className="rounded-2xl border border-border bg-card/60 p-6 lg:p-8 backdrop-blur-sm"
+              >
+                <h2 className="text-xl font-bold mb-3">{section.title}</h2>
+                <p className="text-muted-foreground leading-loose">{section.content}</p>
+              </article>
+            ))}
           </div>
         </section>
       </main>

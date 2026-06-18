@@ -194,6 +194,67 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;  /* Chrome, Safari and Opera */
   }
+
+  /* ── Official Partners — institutional logos ── */
+  .official-partners {
+    padding-top: 0.5rem;
+  }
+
+  .official-partners-label {
+    letter-spacing: 0.32em;
+  }
+
+  .official-partners-logos {
+    align-items: center;
+  }
+
+  .official-logo {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    flex: 1 1 9rem;
+    width: auto;
+    min-width: 0;
+    max-width: min(100%, 11rem);
+    height: auto;
+    max-height: 3.25rem;
+    object-fit: contain;
+    object-position: center;
+    mix-blend-mode: normal;
+    filter: url(#partner-logo-knockout) drop-shadow(0 0 10px rgba(255, 255, 255, 0.12));
+    transition: transform 0.3s ease, filter 0.3s ease;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .official-logo:hover {
+    transform: scale(1.03);
+    filter: url(#partner-logo-knockout) drop-shadow(0 0 14px rgba(255, 255, 255, 0.2));
+  }
+
+  .dark .official-logo {
+    filter: url(#partner-logo-knockout) drop-shadow(0 0 12px rgba(255, 255, 255, 0.16));
+  }
+
+  .dark .official-logo:hover {
+    filter: url(#partner-logo-knockout) drop-shadow(0 0 16px rgba(255, 255, 255, 0.22));
+  }
+
+  @media (min-width: 640px) {
+    .official-logo {
+      flex: 1 1 10rem;
+      max-width: 13rem;
+      max-height: 4rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .official-logo {
+      flex: 0 1 16rem;
+      max-width: 16rem;
+      max-height: 5rem;
+    }
+  }
 }
 
 /* ═══════════════════════════════════════════════════════

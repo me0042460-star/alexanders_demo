@@ -3,13 +3,7 @@ import { ArrowLeft, Sparkles, HeartHandshake } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero-statue.webp";
-import pop1Img from "@/assets/pop1.jpg";
-import pop2Img from "@/assets/pop 2.jpg";
-
-const FLOATERS = ["🎉", "✨", "🎨", "💙", "🌟", "🎈"];
-
-/** Same outer frame for both logo bubbles (image scales inside) */
-const HERO_LOGO_FRAME = { w: 200, h: 80 } as const;
+import OfficialPartners from "@/components/sections/OfficialPartners";
 
 /** Shared metrics so outline + gradient buttons align (border-2 on both) */
 const heroCtaShell =
@@ -22,23 +16,6 @@ export default function Hero() {
       <div className="absolute top-1/4 -left-20 w-96 h-96 bg-gradient-sun rounded-full blur-3xl opacity-60 animate-float" />
       <div className="absolute bottom-10 right-10 w-72 h-72 rounded-full blur-3xl opacity-40"
         style={{ background: "radial-gradient(circle, hsl(var(--primary-glow)/0.5), transparent 70%)" }} />
-
-      {/* Floating festive emojis */}
-      {FLOATERS.map((e, i) => (
-        <motion.span
-          key={i}
-          aria-hidden
-          className="absolute text-2xl sm:text-3xl select-none pointer-events-none opacity-70"
-          style={{
-            top: `${10 + (i * 13) % 75}%`,
-            left: `${(i * 17 + 5) % 92}%`,
-          }}
-          animate={{ y: [0, -18, 0], rotate: [0, 8, -8, 0] }}
-          transition={{ duration: 6 + i, repeat: Infinity, delay: i * 0.4, ease: "easeInOut" }}
-        >
-          {e}
-        </motion.span>
-      ))}
 
       <div className="container-soft relative grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
         <motion.div
@@ -57,46 +34,11 @@ export default function Hero() {
             <span className="text-gradient">ALEXANDERS</span>
           </h1>
 
-          {/* Bubble images */}
-          <div className="flex w-full flex-wrap gap-4 pt-4 mb-8 justify-start">
-            <motion.div
-              initial={{ opacity: 0, y: 10, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.5, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div
-                className="shrink-0 flex items-center justify-center rounded-2xl overflow-hidden backdrop-blur-sm bg-white/10 border border-white/20 shadow-soft p-2"
-                style={{ width: HERO_LOGO_FRAME.w, height: HERO_LOGO_FRAME.h }}
-              >
-                <img
-                  src={pop1Img}
-                  alt="جامعة الإسكندرية"
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.7, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div
-                className="shrink-0 flex items-center justify-center rounded-2xl overflow-hidden backdrop-blur-sm bg-white/10 border border-white/20 shadow-soft p-2"
-                style={{ width: HERO_LOGO_FRAME.w, height: HERO_LOGO_FRAME.h }}
-              >
-                <img
-                  src={pop2Img}
-                  alt="إدارة الأسر الجامعية"
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
-            </motion.div>
-          </div>
+          <OfficialPartners />
 
           <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed mb-10">
             كوميونيتي طلابي مليء بالطاقة والبهجة، نُنظّم أنشطة تطوعية، فعاليات،
-            ورحلات تجمعنا وتترك أثرًا جميلًا في كل من حولنا. مكانك معنا 💙
+            ورحلات تجمعنا وتترك أثرًا جميلًا في كل من حولنا. مكانك معنا
           </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-4">
@@ -116,7 +58,7 @@ export default function Hero() {
               variant="outline"
               className={`${heroCtaShell} border-input bg-card/95 text-foreground backdrop-blur-sm hover:bg-accent/90`}
             >
-              <a href="#join">انضم إلينا</a>
+              <Link to="/recruitment">انضم إلينا</Link>
             </Button>
           </div>
 

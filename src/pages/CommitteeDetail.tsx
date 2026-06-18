@@ -26,32 +26,32 @@ export default function CommitteeDetail() {
     "media-comm": {
       mission: "نصنع الحضور الإعلامي للمجتمع عبر تغطيات دقيقة، محتوى مؤثر، ورسائل تعكس هويتنا.",
       focus: ["تغطية الفعاليات", "كتابة المحتوى", "إدارة المنصات", "التوثيق البصري"],
-      visuals: ["📰 نشرات إعلامية", "📸 توثيق احترافي", "📢 حملات ترويجية"],
+      visuals: ["نشرات إعلامية", "توثيق احترافي", "حملات ترويجية"],
     },
     pr: {
       mission: "نبني علاقات قوية مع الجهات الطلابية والشركاء لدعم أنشطة المجتمع وتوسيع أثره.",
       focus: ["شراكات استراتيجية", "التواصل المؤسسي", "رعاية الفعاليات", "إدارة العلاقات"],
-      visuals: ["🤝 اتفاقيات تعاون", "🏛️ تواصل رسمي", "🌐 شبكة شركاء"],
+      visuals: ["اتفاقيات تعاون", "تواصل رسمي", "شبكة شركاء"],
     },
     programming: {
-      mission: "نحوّل الأفكار إلى منتجات رقمية عبر فرق تطوير تبني حلولًا عملية للمجتمع.",
+      mission: "العقل التقني المدبر. نحول الأفكار إلى واقع رقمي عبر تطوير حلول برمجية مبتكرة تدعم البنية التحتية للمجتمع",
       focus: ["تطوير ويب", "بناء أدوات داخلية", "مراجعة أكواد", "اختبار ونشر"],
-      visuals: ["💻 تطبيقات عملية", "⚙️ أنظمة تقنية", "🚀 نماذج أولية"],
+      visuals: ["تطبيقات عملية", "أنظمة تقنية", "نماذج أولية"],
     },
     "media-prod": {
       mission: "نترجم هوية المجتمع بصريًا من خلال فيديوهات وتصاميم ومحتوى إبداعي متكامل.",
       focus: ["مونتاج الفيديو", "تصميم الهوية", "موشن جرافيك", "إخراج المحتوى"],
-      visuals: ["🎬 فيديوهات إبداعية", "🎨 تصاميم بصرية", "✨ محتوى موشن"],
+      visuals: ["فيديوهات إبداعية", "تصاميم بصرية", "محتوى موشن"],
     },
     events: {
       mission: "نخطط وننفذ فعاليات عالية الجودة تصنع تجربة مميزة لكل عضو وزائر.",
       focus: ["تخطيط الفعاليات", "إدارة اللوجستيات", "تنظيم الفرق", "تجربة الحضور"],
-      visuals: ["📍 إدارة الحدث", "🎉 تجارب تفاعلية", "🗓️ تنفيذ منظم"],
+      visuals: ["إدارة الحدث", "تجارب تفاعلية", "تنفيذ منظم"],
     },
     hr: {
       mission: "نبني بيئة صحية وداعمة للأعضاء عبر المتابعة، التطوير، ورعاية روح الفريق.",
       focus: ["استقبال الأعضاء", "متابعة الأداء", "حل المشكلات", "تطوير المهارات"],
-      visuals: ["👥 متابعة الأفراد", "📈 نمو مهني", "💬 دعم مستمر"],
+      visuals: ["متابعة الأفراد", "نمو مهني", "دعم مستمر"],
     },
   };
   const currentContent = committeeContent[committee.slug];
@@ -65,23 +65,8 @@ export default function CommitteeDetail() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="relative rounded-[2rem] border border-border bg-card/70 p-8 lg:p-10 lg:pl-[18.5rem] shadow-soft"
+            className="relative rounded-[2rem] border border-border bg-card/70 p-8 lg:p-10 shadow-soft"
           >
-            <div className="mb-5 flex items-center gap-5 sm:gap-7 lg:absolute lg:left-8 lg:top-10">
-              {[
-                { title: "Committee President", profile: committee.president },
-                { title: "Vice President", profile: committee.vicePresident },
-              ].map(({ title, profile }) => (
-                <div key={title} className="text-center">
-                  <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 border-primary/40 bg-background/70 shadow-soft">
-                    <img src={profile.image} alt={profile.name} className="h-24 w-24 rounded-full object-cover" />
-                  </div>
-                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{title}</p>
-                  <p className="text-sm font-bold">{profile.name}</p>
-                </div>
-              ))}
-            </div>
-
             <div className="flex flex-wrap items-start gap-6">
               <div className="h-20 w-20 rounded-3xl bg-gradient-primary grid place-items-center shadow-glow flex-shrink-0">
                 <Icon className="h-10 w-10 text-primary-foreground" />

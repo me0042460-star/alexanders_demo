@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Users, Calendar, Heart, Star } from "lucide-react";
 import { useRef, useEffect, useState } from "react";
+import mainImg from "@/assets/MAIN.jpg";
 
 /* ─── Animated counter ─── */
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
@@ -78,7 +79,7 @@ export default function AboutPreview() {
               {/* Main image */}
               <div className="relative rounded-3xl overflow-hidden shadow-elegant group">
                 <img
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&h=650&fit=crop"
+                  src={mainImg}
                   alt="عائلة ALEXANDERS الطلابية"
                   className="w-full h-[350px] sm:h-[420px] lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -114,7 +115,9 @@ export default function AboutPreview() {
                 className="absolute -top-4 -left-4 sm:left-4 glass rounded-2xl px-5 py-3 shadow-elegant hidden sm:block"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">💙</span>
+                  <div className="h-8 w-8 rounded-lg bg-primary/10 grid place-items-center">
+                    <Heart className="h-4 w-4 text-primary" />
+                  </div>
                   <div>
                     <div className="text-xs font-bold">Est. 2024</div>
                     <div className="text-[10px] text-muted-foreground">كوميونيتي تطوعي</div>
@@ -154,7 +157,7 @@ export default function AboutPreview() {
             >
               ALEXANDERS كوميونيتي طلابي تطوعي بنبني فيه ذكريات، صداقات، وأثر إيجابي.
               بنشتغل سوا في حملات إنسانية، فعاليات، ورحلات بنطلع منها أحلى ناس وأقوى فريق.
-              مكانك معانا، وصوتك بيفرق 💙
+              مكانك معانا، وصوتك بيفرق
             </motion.p>
 
             {/* ── Stats Grid ── */}

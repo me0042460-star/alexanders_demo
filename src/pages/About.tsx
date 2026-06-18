@@ -2,8 +2,12 @@ import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { POSTS, LEADERSHIP } from "@/data/site";
+import { useInfiniteAutoScroll } from "@/hooks/useInfiniteAutoScroll";
 
 export default function About() {
+  const { viewportRef, laneRef } = useInfiniteAutoScroll();
+  const tickerLeaders = [...LEADERSHIP, ...LEADERSHIP];
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -35,26 +39,33 @@ export default function About() {
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {LEADERSHIP.map((l, i) => (
-              <motion.div
-                key={l.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="bg-card border border-border rounded-3xl p-7 text-center hover-lift"
-              >
-                <div className="mx-auto mb-3 inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
-                  {l.role}
-                </div>
-                <div className="mx-auto mb-5 h-24 w-24 rounded-full border-2 border-border/80 bg-muted/40 grid place-items-center shadow-soft">
-                  <span className="text-3xl font-bold text-muted-foreground/80 font-display">{l.initial}</span>
-                </div>
-                <h3 className="font-bold text-lg">{l.name}</h3>
-                <p className="text-sm text-muted-foreground mt-1">مكان الصورة سيظهر هنا لاحقًا</p>
-              </motion.div>
-            ))}
+          <div ref={viewportRef} dir="ltr" className="overflow-hidden">
+            <div ref={laneRef} className="flex flex-nowrap gap-6 pr-6 w-max">
+              {tickerLeaders.map((l, i) => (
+                <article
+                  key={`${l.name}-${i}`}
+                  className="w-[84vw] sm:w-[300px] lg:w-[320px] shrink-0"
+                  aria-hidden={i >= LEADERSHIP.length ? "true" : undefined}
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: (i % LEADERSHIP.length) * 0.06 }}
+                    className="bg-card border border-border rounded-3xl p-7 text-center hover-lift h-full"
+                  >
+                    <div className="mx-auto mb-3 inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+                      {l.role}
+                    </div>
+                    <div className="mx-auto mb-5 h-24 w-24 rounded-full border-2 border-border/80 bg-muted/40 grid place-items-center shadow-soft">
+                      <span className="text-3xl font-bold text-muted-foreground/80 font-display">{l.initial}</span>
+                    </div>
+                    <h3 className="font-bold text-lg">{l.name}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">مكان الصورة سيظهر هنا لاحقًا</p>
+                  </motion.div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

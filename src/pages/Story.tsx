@@ -2,20 +2,25 @@ import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { POSTS } from "@/data/site";
+import str1 from "@/assets/STR1.png";
+import str2 from "@/assets/STR2.png";
+import str3 from "@/assets/STR3.png";
+import str4 from "@/assets/STR4.png";
+import str5 from "@/assets/STR5.jpg";
 
 const STORY_CARDS = [
   {
-    image: POSTS[0]?.image,
+    image: str1,
     name: "البداية",
     description: "انطلاقة صغيرة بفكرة كبيرة: نجمع الشغوفين في مساحة واحدة يتعلمون فيها ويكبرون معًا.",
   },
   {
-    image: POSTS[1]?.image,
+    image: str3,
     name: "أول لقاء",
     description: "من أول تجمع بدأنا بناء روح الفريق، وحولنا الحماس إلى خطوات منظمة على أرض الواقع.",
   },
   {
-    image: POSTS[2]?.image,
+    image: str4,
     name: "مرحلة النمو",
     description: "توسعت الأنشطة وتنوعت المسارات، وأصبح لكل عضو مساحة واضحة للتأثير والمساهمة.",
   },
@@ -25,17 +30,17 @@ const STORY_CARDS = [
     description: "نستمر اليوم بثقة أكبر لنصنع مجتمعًا ملهمًا يخرج نماذج تقود مستقبلًا أفضل.",
   },
   {
-    image: POSTS[3]?.image,
+    image: str5,
     name: "إنجازات على الأرض",
     description: "حولنا الأفكار إلى مبادرات حقيقية أثرت في الطلاب والمجتمع عبر أنشطة متنوعة ومستدامة.",
   },
   {
-    image: POSTS[5]?.image,
+    image: POSTS[3]?.image,
     name: "أثر ممتد",
     description: "كل فعالية كانت خطوة جديدة لبناء أثر أعمق، يخلق فرصًا للتعلم والتطوع والقيادة.",
   },
   {
-    image: POSTS[2]?.image,
+    image: str2,
     name: "المستقبل يبدأ الآن",
     description: "رحلتنا القادمة تركز على توسيع المجتمع، دعم المواهب، وصناعة تجارب أقوى لكل عضو جديد.",
   },
@@ -104,10 +109,10 @@ export default function Story() {
                         <div className="h-full w-full bg-muted" />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
-                      <h3 className="absolute bottom-5 right-5 left-5 text-2xl font-bold text-foreground">
+                      <h3 className="absolute bottom-5 right-5 left-5 text-2xl font-bold text-white">
                         {card.name}
                       </h3>
-                      <p className="absolute inset-x-5 bottom-16 text-sm leading-7 text-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:hidden">
+                      <p className="absolute inset-x-5 bottom-16 text-sm leading-7 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:hidden">
                         {card.description}
                       </p>
                     </div>

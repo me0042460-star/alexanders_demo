@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Linkedin, Youtube, ArrowUpLeft } from "lucide-react";
+import { Facebook, Youtube, Linkedin, ArrowUpLeft } from "lucide-react";
 import { SiTiktok } from "react-icons/si";
 
 export default function Footer() {
@@ -21,11 +21,10 @@ export default function Footer() {
 
             <div className="flex gap-3 mt-6">
               {[
-                { Icon: Instagram, href: "#" },
+                { Icon: Youtube, href: "https://www.youtube.com/@alexandersgroup" },
                 { Icon: Linkedin, href: "https://www.linkedin.com/company/alexanders-group/posts/" },
                 { Icon: Facebook, href: "https://www.facebook.com/profile.php?id=61573564592001"},
-                { Icon: Youtube, href: "https://www.youtube.com/@alexandersgroup"},
-                { Icon: SiTiktok, href: "https://www.tiktok.com/@alexandersgroup" },
+                { Icon: SiTiktok, href: "https://www.tiktok.com/@alexanders.groupp?fbclid=IwY2xjawSgtaBleHRuA2FlbQIxMABicmlkETFjb0xUMXBQSlRCeEIxa3M0c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHlFwx1VfM1-hDY4_EKarQdm0BDsJQrLIZ-cGxa8SIw-c9BeFLiUp76xsjCSg_aem_-LWwF0TzdxIsf2p-BBVxaA" },
               ].map(({ Icon, href }, i) => (
                 <a
                   key={i}
@@ -47,7 +46,7 @@ export default function Footer() {
                 { to: "/story", label: "قصة اليكساندرز" },
                 { to: "/gallery", label: "المعرض" },
                 { to: "/#committees", label: "اللجان" },
-                { to: "/#join", label: "انضم إلينا" },
+                { to: "/recruitment", label: "انضم إلينا" },
               ].map(l => (
                 <li key={l.to}>
                   <Link to={l.to} className="text-foreground/70 hover:text-primary transition-colors text-sm">
@@ -76,12 +75,12 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">© 2025 ALEXANDERS. جميع الحقوق محفوظة.</p>
+          <p className="text-sm text-muted-foreground">© 2026 All Rights Reserved by Alexanders</p>
           <Link
             to="/portfolio"
             className="group inline-flex items-center gap-3 font-bold text-base md:text-lg rounded-full border-2 border-primary bg-primary/10 px-6 py-3 hover:border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-glow"
           >
-            <span className="text-primary group-hover:text-primary-foreground">🎨 Designed by</span>
+            <span className="text-primary group-hover:text-primary-foreground">Designed by</span>
             <span className="text-gradient group-hover:text-primary-foreground font-bold">Mina Emad</span>
             <ArrowUpLeft className="h-5 w-5 text-primary group-hover:text-primary-foreground group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
           </Link>
